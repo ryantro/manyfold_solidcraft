@@ -4,11 +4,13 @@ A [Manyfold](https://manyfold.app) plugin that adds [SolidCraft](https://github.
 
 Without it, Manyfold ignores `.sc` files: uploads reject them, scans skip them, and when a model is moved or organised the `.sc` files are left behind. With it, `.sc` files are indexed as model files (type `model/x-solidcraft`, shown as "SolidCraft").
 
-Manyfold can't render `.sc`, so there's no preview. Export a STEP (Manyfold previews STEP since 0.151.0) and/or 3MF next to each design.
+**Thumbnails:** SolidCraft saves a preview image inside each `.sc` (`cache/thumbnail.png`, 512×384). The plugin uses it as the file's thumbnail, the same way Manyfold handles FreeCAD files. Thumbnails need **Settings → Generate model renders** turned on, and they show the design as it was at its last save. Files without a saved preview simply get no thumbnail.
+
+There's no interactive 3D view: the geometry inside a `.sc` is SolidCraft's own exact-surface format, not a mesh. Export a STEP (Manyfold previews STEP since 0.151.0) and/or 3MF next to each design for that.
 
 ## Install
 
-Needs Manyfold 0.146.0 or newer (plugin support). Tested on 0.154.4.
+Needs Manyfold 0.146.0 or newer (plugin support). Tested on 0.154.4 with SolidCraft 0.57.0 files.
 
 1. Zip this folder (the zip's top level is the folder with `manyfold_solidcraft.gemspec`).
 2. In Manyfold: **Settings → Plugins → upload** the zip (admins only), then restart Manyfold.
@@ -19,6 +21,11 @@ The plugin folder must be writable by Manyfold's `PUID` (solo image: inside the 
 ## Uninstall
 
 Delete the plugin's folder from the plugins directory and restart. Indexed `.sc` files then become unsupported again.
+
+## Changelog
+
+- 0.2.0: thumbnails from the preview image saved inside `.sc` files.
+- 0.1.0: `.sc` registered as a model file type.
 
 ## License
 

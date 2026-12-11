@@ -1,4 +1,7 @@
 ---
 en:
+  file_handlers:
+    handlers:
+      solidcraft_thumbnail_extractor: SolidCraft thumbnail
   media_types:
     sc: SolidCraft
